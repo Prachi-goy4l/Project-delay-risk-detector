@@ -1,0 +1,94 @@
+import { useEffect, useMemo } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import PMS from "./utils/pms";
+import Landing from "./pages/Landing";
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
+import Dashboard from "./pages/Dashboard";
+import Projects from "./pages/Projects";
+import ProjectDashboard from "./pages/ProjectDashboard";
+import Tasks from "./pages/Tasks";
+import Team from "./pages/Team";
+import Meetings from "./pages/Meetings";
+import Notes from "./pages/Notes";
+import Profile from "./pages/Profile";
+
+import landingCss from "./styles/landing.css?inline";
+import loginCss from "./styles/login.css?inline";
+import signupCss from "./styles/signup.css?inline";
+import dashboardCss from "./styles/dashboard.css?inline";
+import projectsCss from "./styles/projects.css?inline";
+import workspaceCss from "./styles/workspace.css?inline";
+import taskCss from "./styles/task.css?inline";
+import teamCss from "./styles/team.css?inline";
+import meetingsCss from "./styles/meetings.css?inline";
+import notesCss from "./styles/notes.css?inline";
+import profileCss from "./styles/profile.css?inline";
+import layoutCss from "./styles/layout.css?inline";
+import notificationCss from "./styles/notification.css?inline";
+
+// path -> page component, the stylesheets that page used (order matters for
+// the cascade) and whether a signed-in user is required.
+const ROUTES = {
+    "/": { Component: Landing, styles: [landingCss] },
+    "/login": { Component: Login, styles: [loginCss] },
+    "/signup": { Component: Signup, styles: [signupCss] },
+    "/dashboard": { Component: Dashboard, styles: [dashboardCss, layoutCss, notificationCss], protectedRoute: true },
+    "/projects": { Component: Projects, styles: [projectsCss, layoutCss, notificationCss], protectedRoute: true },
+    "/project-dashboard": { Component: ProjectDashboard, styles: [workspaceCss, layoutCss, notificationCss], protectedRoute: true },
+    "/tasks": { Component: Tasks, styles: [taskCss, layoutCss, notificationCss], protectedRoute: true },
+    "/team": { Component: Team, styles: [teamCss, layoutCss, notificationCss], protectedRoute: true },
+    "/meetings": { Component: Meetings, styles: [layoutCss, meetingsCss, notificationCss] },
+    "/notes": { Component: Notes, styles: [notesCss, layoutCss, notificationCss] },
+    "/profile": { Component: Profile, styles: [layoutCss, profileCss, notificationCss], protectedRoute: true }
+};
+
+export default function App() {
+    const location = useLocation();
+    const navigate = useNavigate();
+
+    // Start every navigation at the top of the page.
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, [location.pathname, location.search]);
+
+    const route = useMemo(() => {
+        const path = location.pathname.length > 1
+            ? location.pathname.replace(/\/+$/, "")
+            : location.pathname;
+        return ROUTES[path] || null;
+    }, [location.pathname]);
+
+    const signedIn = useMemo(() => {
+        const user = PMS.getUser();
+        return Boolean(user && user.id && PMS.getToken());
+        // Re-check on every navigation (login / sign out change it).
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [location.pathname, location.search]);
+
+    const redirectTo = !route ? "/" : (route.protectedRoute && !signedIn ? "/login" : null);
+
+    useEffect(() => {
+        if (redirectTo) {
+            navigate(redirectTo, { replace: true });
+        }
+    }, [navigate, redirectTo]);
+
+    if (!route || redirectTo) {
+        return null;
+    }
+
+    const { Component, styles } = route;
+    const key = location.pathname + location.search;
+
+    // Page stylesheets are plain <style> elements rendered right before the
+    // page, so they exist from the first paint and vanish with the page.
+    return (
+        <>
+            {styles.map((css, index) => (
+                <style key={key + index} data-page-css="true">{css}</style>
+            ))}
+            <Component key={key} />
+        </>
+    );
+}

@@ -1,0 +1,608 @@
+{
+  "schema": "clarification-questions/v1",
+  "generated_at": "2026-12-28T16:29:36Z",
+  "user_input": "Migrate the complete existing Java backend in this workspace to a Node.js/Express/MongoDB backend alongside the intact Java backend, inspecting all backend and frontend API usage to preserve routes, validation, auth, response contracts, and frontend integration; add focused tests/config/docs and run the smallest relevant checks. Workspace: C:\\Users\\prach\\Desktop\\major project\\Major-Project-PMS-2\\PMS. BRANCH: modernize/java-20261228162639. The coordinator has prepared and checked out this branch; do not create or switch branches. No .github/modernize/rulebook/ directory was found.",
+  "title": "Java Backend to Node.js/Express/MongoDB Rewrite",
+  "assessment_snapshot": {
+    "intro": "The repository is a brownfield two-module rewrite with an intact Java backend and a React/Vite frontend:",
+    "bullets": [
+      "The Java backend contains 1,606 lines of Java and must remain intact.",
+      "The frontend contains 6,541 lines of JavaScript/React code and is in scope for API usage and integration inventory.",
+      "The requested target is a parallel Node.js/Express/MongoDB backend without replacing or changing the Java backend.",
+      "No rulebook directory was found."
+    ]
+  },
+  "proposed_outcome": "Add a complete parallel Node.js/Express/MongoDB backend that preserves existing routes, validation, authentication, response contracts, and frontend integrations, while leaving the Java backend unchanged and adding focused tests, configuration, documentation, and targeted verification.",
+  "scope": [
+    "frontend",
+    "backend",
+    "generic"
+  ],
+  "status": "answered",
+  "questions": [
+    {
+      "id": "F1",
+      "kit": "frontend",
+      "field": "target.framework",
+      "title": "Target frontend framework",
+      "question": "Which target frontend framework and version should remain or be confirmed for frontend integration?",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "Keep existing React/Vite version unchanged",
+      "default": null,
+      "prefilled": true,
+      "prefilled_value": "Keep existing React/Vite version unchanged",
+      "answer": {
+        "value": "Keep existing React/Vite version unchanged",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "React 18",
+          "label": "React 18"
+        },
+        {
+          "value": "React 19",
+          "label": "React 19"
+        },
+        {
+          "value": "Keep existing React/Vite version unchanged",
+          "label": "Keep existing React/Vite version unchanged"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F2",
+      "kit": "frontend",
+      "field": "target.component_library",
+      "title": "Frontend component library",
+      "question": "Which target component or UI library should be used for the frontend, if frontend code is changed?",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "Keep existing library unchanged",
+      "default": null,
+      "prefilled": true,
+      "prefilled_value": "Keep existing library unchanged",
+      "answer": {
+        "value": "Keep existing library unchanged",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Keep existing library unchanged",
+          "label": "Keep existing library unchanged"
+        },
+        {
+          "value": "No component library",
+          "label": "No component library"
+        },
+        {
+          "value": "MUI",
+          "label": "Material UI"
+        },
+        {
+          "value": "Ant Design",
+          "label": "Ant Design"
+        },
+        {
+          "value": "shadcn/ui",
+          "label": "shadcn/ui"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F4",
+      "kit": "frontend",
+      "field": "visual.design_system",
+      "title": "Frontend design system",
+      "question": "What design system or token source should govern the intact frontend?",
+      "importance": "required",
+      "impact": 4,
+      "recommended": "No UI changes",
+      "default": "match existing pixel-by-pixel using extracted CSS custom properties",
+      "prefilled": true,
+      "prefilled_value": "No UI changes",
+      "answer": {
+        "value": "No UI changes",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Match existing UI exactly",
+          "label": "Match existing UI exactly"
+        },
+        {
+          "value": "Extract existing CSS custom properties",
+          "label": "Extract existing CSS custom properties"
+        },
+        {
+          "value": "No UI changes",
+          "label": "No UI changes"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F5",
+      "kit": "frontend",
+      "field": "compliance.accessibility",
+      "title": "Accessibility standard",
+      "question": "Which accessibility standard should apply if frontend integration code is changed?",
+      "importance": "recommended",
+      "impact": 3,
+      "recommended": "WCAG 2.1 AA",
+      "default": "WCAG 2.1 AA",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": {
+        "value": "WCAG 2.1 AA",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "WCAG 2.1 AA",
+          "label": "WCAG 2.1 AA"
+        },
+        {
+          "value": "WCAG 2.2 AA",
+          "label": "WCAG 2.2 AA"
+        },
+        {
+          "value": "None / not required",
+          "label": "None / not required"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F6",
+      "kit": "frontend",
+      "field": "compatibility.browsers",
+      "title": "Browser compatibility",
+      "question": "Which browser and runtime targets should frontend integration support?",
+      "importance": "recommended",
+      "impact": 3,
+      "recommended": "Modern evergreen",
+      "default": "modern evergreen (Chrome, Firefox, Safari, Edge — latest 2 major versions)",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": {
+        "value": "modern evergreen (Chrome, Firefox, Safari, Edge — latest 2 major versions)",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Modern evergreen",
+          "label": "Modern evergreen (Chrome, Firefox, Safari, Edge latest 2)"
+        },
+        {
+          "value": "Chrome only",
+          "label": "Chrome only"
+        },
+        {
+          "value": "Preserve existing browserslist configuration",
+          "label": "Preserve existing browserslist configuration"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F7",
+      "kit": "frontend",
+      "field": "responsive.breakpoints",
+      "title": "Responsive strategy",
+      "question": "Should the intact frontend retain its existing responsive behavior?",
+      "importance": "recommended",
+      "impact": 3,
+      "recommended": "Match existing layout exactly",
+      "default": "mobile-first using existing breakpoints detected from codebase",
+      "prefilled": true,
+      "prefilled_value": "Match existing layout exactly",
+      "answer": {
+        "value": "Match existing layout exactly",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Match existing layout exactly",
+          "label": "Match existing layout exactly"
+        },
+        {
+          "value": "Mobile-first",
+          "label": "Mobile-first"
+        },
+        {
+          "value": "Desktop-only",
+          "label": "Desktop-only"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F8",
+      "kit": "frontend",
+      "field": "i18n.locales",
+      "title": "Internationalization locales",
+      "question": "Which locales should remain in scope for frontend integration?",
+      "importance": "optional",
+      "impact": 2,
+      "recommended": null,
+      "default": "preserve current locales; keep existing i18n library if present",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": {
+        "value": "preserve current locales; keep existing i18n library if present",
+        "source": "default"
+      },
+      "depends_on": null,
+      "type": "text"
+    },
+    {
+      "id": "F9",
+      "kit": "frontend",
+      "field": "state_mgmt.preference",
+      "title": "Frontend state management",
+      "question": "Which client-side state management pattern should remain for frontend integration?",
+      "importance": "optional",
+      "impact": 3,
+      "recommended": "Preserve existing pattern",
+      "default": "preserve existing pattern if identifiable; otherwise recommend minimal (component state + server-state library)",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": {
+        "value": "preserve existing pattern if identifiable; otherwise recommend minimal (component state + server-state library)",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Preserve existing pattern",
+          "label": "Preserve existing pattern"
+        },
+        {
+          "value": "Server state only",
+          "label": "Server state only (React Query / SWR)"
+        },
+        {
+          "value": "Component state only",
+          "label": "Component state only"
+        },
+        {
+          "value": "Redux Toolkit",
+          "label": "Redux Toolkit"
+        },
+        {
+          "value": "Zustand",
+          "label": "Zustand"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F10",
+      "kit": "frontend",
+      "field": "routing.preference",
+      "title": "Frontend routing",
+      "question": "Which routing strategy should remain for frontend integration?",
+      "importance": "optional",
+      "impact": 3,
+      "recommended": "No routing changes",
+      "default": "use the de-facto router for the chosen target framework",
+      "prefilled": true,
+      "prefilled_value": "No routing changes",
+      "answer": {
+        "value": "React Router",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Match existing routing",
+          "label": "Match existing routing"
+        },
+        {
+          "value": "React Router",
+          "label": "React Router"
+        },
+        {
+          "value": "No routing changes",
+          "label": "No routing changes"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B1",
+      "kit": "backend",
+      "field": "target.framework",
+      "title": "Target backend framework",
+      "question": "Which Node.js and Express major versions should the parallel backend use?",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "Node.js 22 + Express 5",
+      "default": null,
+      "prefilled": true,
+      "prefilled_value": "Node.js 22 + Express 5",
+      "answer": {
+        "value": "Node.js 22 + Express 5",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Node.js 22 + Express 5",
+          "label": "Node.js 22 + Express 5"
+        },
+        {
+          "value": "Node.js 20 + Express 4",
+          "label": "Node.js 20 + Express 4"
+        },
+        {
+          "value": "Let project assessment choose compatible versions",
+          "label": "Let project assessment choose compatible versions"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B2",
+      "kit": "backend",
+      "field": "api.contract_preservation",
+      "title": "API contract policy",
+      "question": "Which existing backend API contract policy must the Node.js backend follow?",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "must preserve",
+      "default": "must preserve",
+      "prefilled": true,
+      "prefilled_value": "must preserve",
+      "answer": {
+        "value": "must preserve",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "must preserve",
+          "label": "Preserve all routes, payloads, validation, status codes, and auth behavior"
+        },
+        {
+          "value": "can break with versioning",
+          "label": "Allow versioned breaking changes"
+        },
+        {
+          "value": "can break",
+          "label": "No existing clients to protect"
+        },
+        {
+          "value": "partial",
+          "label": "Preserve only a specified endpoint subset"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B3",
+      "kit": "backend",
+      "field": "data.migration_strategy",
+      "title": "Database migration strategy",
+      "question": "How should data move or be shared between the Java backend and the new MongoDB backend?",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "TBD / assess in research phase",
+      "default": "TBD / assess in research phase",
+      "prefilled": true,
+      "prefilled_value": "TBD / assess in research phase",
+      "answer": {
+        "value": "TBD / assess in research phase",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "TBD / assess in research phase",
+          "label": "Defer to research and assessment"
+        },
+        {
+          "value": "in-place",
+          "label": "Use MongoDB in place with no legacy migration"
+        },
+        {
+          "value": "dual-write",
+          "label": "Dual-write and synchronize legacy and MongoDB data"
+        },
+        {
+          "value": "new schema",
+          "label": "Create a new MongoDB schema and migrate/transform data"
+        },
+        {
+          "value": "no migration",
+          "label": "No database migration; API-only rewrite with MongoDB"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B4",
+      "kit": "backend",
+      "field": "auth.framework",
+      "title": "Authentication framework",
+      "question": "Which authentication and authorization mechanism should the parallel backend preserve?",
+      "importance": "recommended",
+      "impact": 5,
+      "recommended": null,
+      "default": "preserve existing auth mechanism; detect from codebase",
+      "prefilled": true,
+      "prefilled_value": "preserve existing auth mechanism; detect from codebase",
+      "answer": {
+        "value": "preserve existing auth mechanism; detect from codebase",
+        "source": "user"
+      },
+      "depends_on": null,
+      "type": "text"
+    },
+    {
+      "id": "B5",
+      "kit": "backend",
+      "field": "nfr.sla",
+      "title": "Backend SLA targets",
+      "question": "What latency, throughput, and availability targets should the Node.js backend meet?",
+      "importance": "recommended",
+      "impact": 4,
+      "recommended": null,
+      "default": "match current production baseline; no regression",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": {
+        "value": "match current production baseline; no regression",
+        "source": "default"
+      },
+      "depends_on": null,
+      "type": "text"
+    },
+    {
+      "id": "G1",
+      "kit": "generic",
+      "field": "success.definition",
+      "title": "Definition of done",
+      "question": "What success criteria define completion of this parallel backend rewrite?",
+      "importance": "required",
+      "impact": 5,
+      "recommended": null,
+      "default": "feature parity with the current system; all existing user-facing behaviors preserved",
+      "prefilled": true,
+      "prefilled_value": "feature parity with the current system; all existing user-facing behaviors preserved",
+      "answer": {
+        "value": "feature parity with the current system; all existing user-facing behaviors preserved",
+        "source": "user"
+      },
+      "depends_on": null,
+      "type": "text"
+    },
+    {
+      "id": "G2",
+      "kit": "generic",
+      "field": "out_of_scope",
+      "title": "Out-of-scope boundaries",
+      "question": "Which components, behaviors, or changes are explicitly out of scope?",
+      "importance": "recommended",
+      "impact": 4,
+      "recommended": null,
+      "default": "no explicit exclusions; agent will infer from project structure",
+      "prefilled": true,
+      "prefilled_value": "The Java backend must remain unchanged and intact.",
+      "answer": {
+        "value": "The Java backend must remain unchanged and intact.",
+        "source": "user"
+      },
+      "depends_on": null,
+      "type": "text"
+    },
+    {
+      "id": "G3",
+      "kit": "generic",
+      "field": "existing_tests.posture",
+      "title": "Test suite policy",
+      "question": "Which existing-test policy should govern verification after migration?",
+      "importance": "recommended",
+      "impact": 4,
+      "recommended": "must pass",
+      "default": "must pass",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": {
+        "value": "must pass",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "must pass",
+          "label": "All existing tests must pass"
+        },
+        {
+          "value": "can rewrite",
+          "label": "Existing tests may be replaced by equivalent coverage"
+        },
+        {
+          "value": "ignore",
+          "label": "Existing tests are outdated; write new tests from scratch"
+        },
+        {
+          "value": "partial",
+          "label": "Only named suites must pass"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "G4",
+      "kit": "generic",
+      "field": "target.output_location",
+      "title": "Rewrite output location",
+      "question": "Where should the new Node.js/Express/MongoDB backend be added?",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "in-place",
+      "default": "new sibling directory: PMS-new",
+      "prefilled": true,
+      "prefilled_value": "Add inside the current workspace alongside the Java backend",
+      "answer": {
+        "value": "Add inside the current workspace alongside the Java backend",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "PMS-new",
+          "label": "New sibling directory: PMS-new"
+        },
+        {
+          "value": "in-place",
+          "label": "Add inside the current workspace alongside the Java backend"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "G5",
+      "kit": "generic",
+      "field": "constraints.additional",
+      "title": "Additional constraints",
+      "question": "Any additional constraints, exclusions, dependencies, compliance rules, or operational requirements?",
+      "importance": "optional",
+      "impact": 2,
+      "recommended": null,
+      "default": "None beyond the decisions listed in this specification.",
+      "prefilled": true,
+      "prefilled_value": "None beyond the decisions listed in this specification.",
+      "answer": {
+        "value": "None beyond the decisions listed in this specification.",
+        "source": "user"
+      },
+      "depends_on": null,
+      "type": "text"
+    }
+  ]
+}
