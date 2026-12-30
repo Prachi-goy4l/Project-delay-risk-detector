@@ -368,3 +368,165 @@
         gap: 2vw;
     }
 }
+/* Project Delay Risk Indicator */
+
+.workspace-risk-panel {
+    margin-top: 2vh;
+}
+
+.workspace-risk-badge {
+    padding: 0.8vh 1vw;
+    border-radius: 2vw;
+    font-size: clamp(0.6875rem, 0.85vw, 0.8125rem);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.risk-low {
+    color: #287a58;
+    background: #e4f5ec;
+}
+
+.risk-medium {
+    color: #a66b12;
+    background: #fff2d9;
+}
+
+.risk-high {
+    color: #b42318;
+    background: #fde8e7;
+}
+
+.workspace-risk-score {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7vw;
+    margin-bottom: 1.5vh;
+}
+
+.workspace-risk-score strong {
+    font-size: clamp(1.8rem, 2.5vw, 2.5rem);
+}
+
+.workspace-risk-score span {
+    color: #737985;
+    font-size: 0.85rem;
+}
+
+.workspace-risk-track {
+    height: 1vh;
+    overflow: hidden;
+    border-radius: 1vw;
+    background: #f0f1f3;
+}
+
+.workspace-risk-track .risk-fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    transition: width 300ms ease;
+}
+
+.workspace-risk-track .risk-fill.risk-low {
+    background: #299764;
+}
+
+.workspace-risk-track .risk-fill.risk-medium {
+    background: #e6a23c;
+}
+
+.workspace-risk-track .risk-fill.risk-high {
+    background: #d9534f;
+}
+
+.workspace-risk-details {
+    display: flex;
+    gap: 3vw;
+    margin: 2vh 0;
+}
+
+.workspace-risk-details div {
+    display: grid;
+    gap: 0.5vh;
+}
+
+.workspace-risk-details strong {
+    font-size: 1.4rem;
+}
+
+.workspace-risk-details span {
+    color: #737985;
+    font-size: 0.85rem;
+}
+
+.workspace-risk-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2vw;
+    margin-top: 2vh;
+}
+
+.workspace-risk-columns h3 {
+    font-size: 0.95rem;
+}
+
+.workspace-risk-columns ul {
+    padding-left: 1.2rem;
+    color: #626875;
+    font-size: 0.875rem;
+    line-height: 1.8;
+}
+
+@media (max-width: 47.5rem) {
+    .workspace-risk-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .workspace-risk-badge {
+        padding: 0.7vh 2vw;
+    }
+
+    .workspace-risk-details {
+        gap: 8vw;
+    }
+}
+
+
+/* AI Project Risk Insights */
+.workspace-ai-insights {
+    margin-top: 24px;
+    padding: 20px;
+    border: 1px solid var(--border-color, #ddd);
+    border-radius: 12px;
+}
+
+.workspace-ai-insights h3 {
+    margin-bottom: 16px;
+}
+
+.workspace-ai-insights h4 {
+    margin-bottom: 8px;
+}
+
+.workspace-ai-outlook {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.workspace-ai-summary {
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.workspace-ai-confidence {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color, #ddd);
+    line-height: 1.6;
+}
+
+.workspace-ai-confidence p {
+    margin-top: 6px;
+}

@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Layout from "../components/Layout";
 import PMS from "../utils/pms";
@@ -7,6 +7,48 @@ import useDashboardData, { getTaskStatusCounts } from "../components/dashboard/u
 export default function ProjectDashboard() {
     const navigate = useNavigate();
     const projectId = PMS.projectIdFromUrl();
+    const [risk, setRisk] = useState(null);
+const [riskLoading, setRiskLoading] = useState(true);
+const [riskError, setRiskError] = useState("");
+useEffect(() => {
+    let isMounted = true;
+
+    async function loadRisk() {
+        if (!projectId) {
+            setRiskLoading(false);
+            return;
+        }
+
+        try {
+            setRiskLoading(true);
+            setRiskError("");
+
+const riskData = await PMS.fetchProjectAIRisk(projectId);
+            if (isMounted) {
+                setRisk(riskData);
+            }
+        } catch (error) {
+            console.error("Unable to load project risk:", error);
+
+            if (isMounted) {
+                setRiskError(
+                    error.response?.data?.message ||
+                    "Unable to calculate project risk."
+                );
+            }
+        } finally {
+            if (isMounted) {
+                setRiskLoading(false);
+            }
+        }
+    }
+
+    loadRisk();
+
+    return () => {
+        isMounted = false;
+    };
+}, [projectId]);
     const loadProject = useCallback(async ({ user: currentUser, projects, tasks, teamMembers }) => {
         if (!projectId) {
             navigate("/projects", { replace: true });
@@ -126,6 +168,115 @@ export default function ProjectDashboard() {
                 </section>
 
                 <div className="workspace-columns">
+                <section className="workspace-panel workspace-risk-panel">
+    <div className="workspace-panel-heading">
+        <div>
+            <h2>Project Delay Risk Indicator</h2>
+            <p>AI-assisted assessment based on task progress and deadlines.</p>
+        </div>
+
+        {risk && (
+            <span className={`workspace-risk-badge risk-${risk.riskLevel.toLowerCase()}`}>
+                {risk.riskLevel} Risk
+            </span>
+        )}
+    </div>
+    {risk?.aiInsights && (
+    <div className="workspace-ai-insights">
+        <h3>AI-Generated Delay Insights</h3>
+
+        <div className="workspace-ai-outlook">
+            <strong>Delay Outlook:</strong>
+            <span className={`workspace-risk-badge risk-${risk.aiInsights.delayOutlook.toLowerCase()}`}>
+                {risk.aiInsights.delayOutlook}
+            </span>
+        </div>
+
+        <div className="workspace-ai-summary">
+            <h4>Project Analysis</h4>
+            <p>{risk.aiInsights.summary}</p>
+        </div>
+
+        <div className="workspace-risk-columns">
+            <div>
+                <h4>Key Risks Identified by AI</h4>
+                <ul>
+                    {risk.aiInsights.keyRisks.map((item, index) => (
+                        <li key={index}>{item}</li>
+                    ))}
+                </ul>
+            </div>
+
+            <div>
+                <h4>AI Recommended Actions</h4>
+                <ul>
+                    {risk.aiInsights.recommendedActions.map((item, index) => (
+                        <li key={index}>{item}</li>
+                    ))}
+                </ul>
+            </div>
+        </div>
+
+        <div className="workspace-ai-confidence">
+            <strong>Confidence note:</strong>
+            <p>{risk.aiInsights.confidenceNote}</p>
+        </div>
+    </div>
+)}
+
+    {riskLoading ? (
+        <p className="workspace-empty">Calculating project risk...</p>
+    ) : riskError ? (
+        <p className="workspace-empty">{riskError}</p>
+    ) : risk ? (
+        <>
+            <div className="workspace-risk-score">
+                <strong>{risk.riskScore}/100</strong>
+                <span>Overall Risk Score</span>
+            </div>
+
+            <div className="workspace-risk-track">
+                <span
+                    className={`risk-fill risk-${risk.riskLevel.toLowerCase()}`}
+                    style={{ width: `${risk.riskScore}%` }}
+                ></span>
+            </div>
+
+            <div className="workspace-risk-details">
+                <div>
+                    <strong>{risk.overdueTaskCount}</strong>
+                    <span>Overdue tasks</span>
+                </div>
+                <div>
+                    <strong>{risk.unfinishedTaskCount}</strong>
+                    <span>Unfinished tasks</span>
+                </div>
+            </div>
+
+            <div className="workspace-risk-columns">
+                <div>
+                    <h3>Risk factors</h3>
+                    <ul>
+                        {risk.factors.map((factor, index) => (
+                            <li key={index}>{factor}</li>
+                        ))}
+                    </ul>
+                </div>
+
+                <div>
+                    <h3>Recommended actions</h3>
+                    <ul>
+                        {risk.recommendations.map((recommendation, index) => (
+                            <li key={index}>{recommendation}</li>
+                        ))}
+                    </ul>
+                </div>
+            </div>
+        </>
+    ) : (
+        <p className="workspace-empty">Risk information is not available.</p>
+    )}
+</section>
                     <section className="workspace-panel">
                         <div className="workspace-panel-heading">
                             <div><h2>Recent tasks</h2><p>Latest work in this project.</p></div>

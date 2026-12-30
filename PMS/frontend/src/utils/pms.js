@@ -7,9 +7,26 @@ const SESSION_KEY = "pmsSession";
 const USER_KEY = "loggedInUser";
 const TOKEN_KEY = "pmsToken";
 
+
+export async function fetchProjectRisk(projectId) {
+    const response = await axios.get(
+        `${API_URL}/projects/${encodeURIComponent(projectId)}/risk`
+    );
+
+    return response.data;
+}
+
+export async function fetchProjectAIRisk(projectId) {
+    const response = await axios.get(
+        `${API_URL}/projects/${encodeURIComponent(projectId)}/risk/ai`
+    );
+
+    return response.data;
+}
 export function getToken() {
     return localStorage.getItem(TOKEN_KEY);
 }
+
 
 axios.interceptors.request.use((requestConfig) => {
     const token = getToken();
@@ -168,7 +185,9 @@ const PMS = {
     projectIdFromUrl,
     urlForPage,
     fetchCollection,
-    refreshCurrentUser
+    refreshCurrentUser,
+    fetchProjectRisk,
+    fetchProjectAIRisk
 };
 
 export default PMS;

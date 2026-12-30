@@ -52,6 +52,9 @@ const config = {
   get allowedOrigins() {
     return getAllowedOrigins();
   },
+    get openaiApiKey() {
+    return process.env.OPENAI_API_KEY;
+  },
 };
 
 module.exports = config;
